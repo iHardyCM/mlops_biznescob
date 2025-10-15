@@ -1,0 +1,38 @@
+mlflow:
+  experiment: mibanco_cobranza
+  model_name: modelo_cobranza_mibanco_castigo
+
+data:
+  # Lee la cadena desde el .env (APP_MSSQL_ODBC)
+  sql_odbc: ${APP_MSSQL_ODBC}
+
+  # Vistas base específicas de la cartera Castigo
+  view_dedup:    dbo.vw_Mibanco_Base_Dedup
+  view_train:    dbo.vw_Mibanco_TrainStrict_Clean
+  view_features: dbo.vw_Mibanco_Features_Clean
+
+
+
+  # Claves y periodo
+  id_columns: ["DNI"]
+  period_field: CODMES
+
+  # Tabla de salida distinta (para no pisar la de Activa)
+  table_scoring_out: dbo.ML_Scores_MiBanco_Castigo
+  table_score_output: dbo.nuevos_scoring_castigo
+  
+model:
+  target: TARGET
+
+business:
+  build_clusters: true
+  build_tops: true
+  output_buckets: ["Bajo","Medio","Alto"]
+
+training:
+  exclude_current_month: true
+
+scoring:
+  period_mode: "auto"
+  min_saldo: 0
+  only_contactable: false

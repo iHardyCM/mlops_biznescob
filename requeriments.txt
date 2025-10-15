@@ -1,0 +1,7 @@
+mlflow==2.16.0
+scikit-learn==1.5.2
+pandas==2.2.2
+numpy==2.1.1
+pyodbc==5.2.0
+SQLAlchemy==2.0.35
+pyyaml==6.0.2

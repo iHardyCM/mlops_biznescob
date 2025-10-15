@@ -1,0 +1,31 @@
+# --- ARCHIVOS Y CARPETAS A EXCLUIR ---
+
+# Carpetas pesadas y de datos
+data_versionada
+executed
+logs
+__pycache__
+.ipynb_checkpoints
+
+# Archivos grandes o generados automáticamente
+.csv
+.xlsx
+.pkl
+.zip
+.rar
+.log
+
+# Archivos de entorno o configuración sensible
+.env
+.env.
+.env
+
+# Archivos temporales de sistemas operativos  IDE
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+
+# Artifacts o modelos generados por MLflow (por si existieran)
+mlruns
+mlartifacts
